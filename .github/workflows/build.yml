@@ -1,4 +1,4 @@
-name: Construir Hablemos English
+name: Construir ChpIngles
 
 on:
   push:
@@ -9,6 +9,9 @@ on:
 
 permissions:
   contents: write
+
+env:
+  VERSION: '2.0'
 
 jobs:
   construir:
@@ -35,6 +38,7 @@ jobs:
         working-directory: proyecto
         env:
           NUMERO: ${{ github.run_number }}
+          VERSION: ${{ env.VERSION }}
         run: |
           set -o pipefail
           gradle assembleRelease --no-daemon 2>&1 | tee ../registro.txt
@@ -49,11 +53,11 @@ jobs:
           git push
 
       - name: Ponerle nombre
-        run: cp proyecto/app/build/outputs/apk/release/app-release.apk "HablemosEnglish-${{ github.run_number }}.apk"
+        run: cp proyecto/app/build/outputs/apk/release/app-release.apk "ChpIngles_v${{ env.VERSION }}.apk"
 
       - uses: softprops/action-gh-release@v2
         with:
-          tag_name: v${{ github.run_number }}
-          name: Hablemos English ${{ github.run_number }}
-          body: App Hablemos English versión ${{ github.run_number }}. Descargue el archivo .apk de abajo e instálelo.
-          files: HablemosEnglish-${{ github.run_number }}.apk
+          tag_name: chpingles-v${{ env.VERSION }}
+          name: ChpIngles ${{ env.VERSION }}
+          body: ChpIngles versión ${{ env.VERSION }} (antes Hablemos English). Ábrala con Chepe Instalador o descargue el .apk de abajo.
+          files: ChpIngles_v${{ env.VERSION }}.apk
